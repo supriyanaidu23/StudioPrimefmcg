@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Prime - Your Brand, Your Legacy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Studio Prime"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjRkZGIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIvPjwvc3ZnPg=='">
+                <span>Studio Prime</span>
+            </a>
+            <div class="nav-links">
+                <a href="about.html">About</a>
+                <a href="gallery.html">Our Team's Portfolio</a>
+                <a href="#services">Services</a>
+            </div>
+            <a href="#contact" class="btn-primary">Contact</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="toggleMobileMenu()"
+            style="position: absolute; top: 2rem; right: 1.5rem; background: none; border: none; color: white;">
+            <i data-lucide="x" style="width: 32px; height: 32px;"></i>
+        </button>
+        <a href="about.html" onclick="toggleMobileMenu()">About</a>
+        <a href="gallery.html" onclick="toggleMobileMenu()">Our Team's Portfolio</a>
+        <a href="#services" onclick="toggleMobileMenu()">Services</a>
+        <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="hero-image-container">
+                    <img src="images/hero/bg.webp" alt="Hero background">
+                </div>
+                <!-- Overlay provides the final darkening/gradient pass -->
+                <div class="overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-text-side">
+                    <h1>Your Brand, <br> Your Legacy.</h1>
+                    <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+                        class="btn-primary">Get in Touch</button>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </section>
+
+
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Services</h2>
+
+                <div class="services-wrapper">
+                    <!-- Desktop Tabs -->
+                    <div class="services-tabs">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Desktop Content Display -->
+                    <div class="services-display">
+                        <div class="service-card-active">
+                            <div class="service-img-container">
+                                <img id="service-active-img" src="" alt="Service">
+                            </div>
+                            <p id="service-active-desc"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Accordion (Visible only on mobile via CSS) -->
+                <div class="services-accordion">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <h2>Our Team's Portfolio</h2>
+                <div class="gallery-grid">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="gallery-more" style="text-align: center; margin-top: 3rem;">
+                    <a href="gallery.html" class="btn-outline"
+                        style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2.5rem;">
+                        See More <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section class="solutions">
+            <div class="container">
+                <h2>Solutions</h2>
+                <h3>All your design needs</h3>
+                <p>Running a successful business means more than just advertisements. That's why we cover all your
+                    design needs, so you don't have to go anywhere else.</p>
+                <div class="solutions-slider-wrapper">
+                    <div class="slider-track" id="slider-row-1">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="slider-track reverse" id="slider-row-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clients Section -->
+        <section class="clients">
+            <div class="container">
+                <h2>Our Team Members’ Past Clients</h2>
+                <div class="client-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="contact-bg">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+                <img src="images/flower-bg.jpg" alt="" class="flower-bg">
+            </div>
+            <div class="container contact-content">
+                <div class="contact-form-wrapper">
+                    <div class="whatsapp-card">
+                        <h2 style="text-align: center; margin-bottom: 1.5rem;">Let’s Build Your Legacy</h2>
+                        <p class="whatsapp-text">Ready to discuss your vision? Direct line to our strategy team.</p>
+                        <a href="https://wa.me/919986811107" target="_blank" class="btn-whatsapp">
+                            <i data-lucide="message-circle" class="whatsapp-icon"></i> Start A Conversation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal" onclick="closeModal()">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal-btn" onclick="closeModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="video-wrapper">
+                <iframe id="modalVideoFrame" src="" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

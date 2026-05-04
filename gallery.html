@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Prime - Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="gallery-page">
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Studio Prime"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjRkZGIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIvPjwvc3ZnPg=='">
+                <span>Studio Prime</span>
+            </a>
+            <div class="nav-links">
+                <a href="about.html">About</a>
+                <a href="gallery.html" class="active">Our Team's Portfolio</a>
+                <a href="index.html#services">Services</a>
+            </div>
+            <a href="index.html#contact" class="btn-primary">Contact</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="toggleMobileMenu()"
+            style="position: absolute; top: 2rem; right: 1.5rem; background: none; border: none; color: white;">
+            <i data-lucide="x" style="width: 32px; height: 32px;"></i>
+        </button>
+        <a href="about.html" onclick="toggleMobileMenu()">About</a>
+        <a href="gallery.html" onclick="toggleMobileMenu()">Our Team's Portfolio</a>
+        <a href="index.html#services" onclick="toggleMobileMenu()">Services</a>
+        <a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+
+    <main>
+        <!-- Gallery Header -->
+        <section class="gallery-hero" style="padding: 8rem 0 2rem 0; text-align: center;">
+            <div class="container">
+                <h1>Our Work</h1>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 1rem auto; font-size: 1.25rem;">
+                    A curated selection of our finest video and audio productions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gallery Grid -->
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <div class="gallery-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Studio Prime. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal" onclick="closeModal()">
+        <div class="video-modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal-btn" onclick="closeModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="video-wrapper">
+                <iframe id="modalVideoFrame" src="" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

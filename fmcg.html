@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Prime — FMCG & Consumer Brands</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .fmcg-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(90px);
+        }
+        .orb-a {
+            width: 700px; height: 700px;
+            top: -180px; left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(180,6,5,0.16) 0%, transparent 70%);
+        }
+        .orb-b {
+            width: 400px; height: 300px;
+            bottom: 0; right: -100px;
+            background: radial-gradient(circle, rgba(141,6,5,0.08) 0%, transparent 70%);
+        }
+        .fmcg-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 260px;
+            background: linear-gradient(to top, #000 0%, transparent 100%);
+            pointer-events: none;
+        }
+        .fmcg-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            padding: 0 1.5rem 5rem;
+            margin: 0 auto;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 100px;
+            padding: 0.4rem 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .eyebrow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #8D0605;
+            display: inline-block;
+        }
+        .fmcg-hero-inner h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.75rem;
+            font-weight: 800;
+        }
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #fff 30%, rgba(255,100,80,0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fmcg-hero-inner p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.55);
+            max-width: 560px;
+            margin: 0 auto 3rem;
+            line-height: 1.75;
+            font-weight: 300;
+        }
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+        }
+        .fmcg-intro { padding: 6rem 0 5rem; }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        .intro-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #8D0605;
+            display: block;
+            margin-bottom: 1.25rem;
+        }
+        .intro-grid h2 {
+            text-align: left;
+            font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+            line-height: 1.15;
+            margin-bottom: 0;
+            letter-spacing: -0.02em;
+            font-weight: 700;
+        }
+        .intro-right p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.85;
+            margin-bottom: 1.25rem;
+            font-weight: 300;
+        }
+        .intro-right p:last-child { margin-bottom: 0; }
+
+        /* Services */
+        .fmcg-services { padding: 5rem 0 6rem; }
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            text-align: left;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+        .section-header p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.35);
+            max-width: 280px;
+            text-align: right;
+            line-height: 1.6;
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .pillar-card {
+            background: #0a0a0a;
+            padding: 3rem 2.5rem;
+            transition: background 0.35s ease;
+            position: relative;
+        }
+        .pillar-card:hover { background: #111; }
+        .pillar-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            background: radial-gradient(circle at 0% 0%, rgba(141,6,5,0.07) 0%, transparent 60%);
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+        .pillar-card:hover::after { opacity: 1; }
+        .pillar-card:first-child  { border-radius: 20px 0 0 0; }
+        .pillar-card:nth-child(2) { border-radius: 0 20px 0 0; }
+        .pillar-card:nth-child(3) { border-radius: 0 0 0 20px; }
+        .pillar-card:last-child   { border-radius: 0 0 20px 0; }
+        .pillar-icon-wrap {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: rgba(141,6,5,0.1);
+            border: 1px solid rgba(141,6,5,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.75rem;
+            color: #cf2020;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .pillar-card:hover .pillar-icon-wrap {
+            background: rgba(141,6,5,0.18);
+            border-color: rgba(141,6,5,0.4);
+        }
+        .pillar-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em;
+        }
+        .pillar-tagline {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        .pillar-subpoints {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 1.5rem;
+        }
+        .pillar-subpoints li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.5);
+            padding: 0.65rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            line-height: 1.5;
+            transition: color 0.25s;
+        }
+        .pillar-subpoints li:last-child { border-bottom: none; }
+        .pillar-card:hover .pillar-subpoints li { color: rgba(255,255,255,0.65); }
+        .li-dot {
+            width: 18px; height: 18px;
+            min-width: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(141,6,5,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+        .li-dot::after {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: #8D0605;
+        }
+        .ai-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 1.5rem;
+        }
+        .ai-label-dot {
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Work */
+        .fmcg-work { padding: 5rem 0 6rem; }
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .work-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: #0d0d0d;
+            transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), border-color 0.35s;
+            position: relative;
+        }
+        .work-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(141,6,5,0.35);
+            opacity: 1;
+        }
+        .work-thumb {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, #0f0505, #0a0a0a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .work-thumb-letter {
+            font-size: 6rem;
+            font-weight: 800;
+            color: rgba(141,6,5,0.14);
+            font-family: 'Mosafin Bold', sans-serif;
+            letter-spacing: -0.05em;
+            user-select: none;
+        }
+        .work-thumb-pdf {
+            position: absolute;
+            bottom: 1rem; right: 1rem;
+            background: #8D0605;
+            border-radius: 8px;
+            width: 36px; height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: transform 0.2s;
+        }
+        .work-card:hover .work-thumb-pdf { transform: scale(1.1); }
+        .work-open-label {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            opacity: 0;
+            background: rgba(141,6,5,0.9);
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.2rem;
+            border-radius: 100px;
+            transition: opacity 0.25s, transform 0.25s;
+            white-space: nowrap;
+        }
+        .work-card:hover .work-open-label {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .work-info { padding: 1.5rem 1.75rem 1.75rem; }
+        .work-cat {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #8D0605;
+            margin-bottom: 0.5rem;
+        }
+        .work-info h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        .work-info p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.55;
+        }
+
+        /* CTA */
+        .fmcg-cta {
+            padding: 8rem 0 7rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .fmcg-cta::before {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: 700px; height: 500px;
+            background: radial-gradient(circle, rgba(141,6,5,0.1) 0%, transparent 65%);
+            filter: blur(60px);
+            pointer-events: none;
+        }
+        .fmcg-cta h2 {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+        }
+        .fmcg-cta p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.45);
+            max-width: 480px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 900px) {
+            .intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .pillar-card:first-child  { border-radius: 20px 20px 0 0; }
+            .pillar-card:nth-child(2) { border-radius: 0; }
+            .pillar-card:nth-child(3) { border-radius: 0; }
+            .pillar-card:last-child   { border-radius: 0 0 20px 20px; }
+            .work-grid { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+            .section-header p { text-align: left; max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Studio Prime"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjRkZGIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIvPjwvc3ZnPg=='">
+                <span>Studio Prime</span>
+            </a>
+            <div class="nav-links">
+                <a href="about.html">About</a>
+                <a href="gallery.html">Our Team's Portfolio</a>
+                <a href="index.html#services">Services</a>
+            </div>
+            <a href="index.html#contact" class="btn-primary">Contact</a>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="toggleMobileMenu()" style="position:absolute;top:2rem;right:1.5rem;background:none;border:none;color:white;">
+            <i data-lucide="x" style="width:32px;height:32px;"></i>
+        </button>
+        <a href="about.html" onclick="toggleMobileMenu()">About</a>
+        <a href="gallery.html" onclick="toggleMobileMenu()">Our Team's Portfolio</a>
+        <a href="index.html#services" onclick="toggleMobileMenu()">Services</a>
+        <a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a>
+    </div>
+
+    <main>
+
+        <section class="fmcg-hero">
+            <div class="hero-orb orb-a"></div>
+            <div class="hero-orb orb-b"></div>
+            <div class="fmcg-hero-inner">
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    FMCG &amp; Consumer Brands — CMPL Expo 2025
+                </div>
+                <h1><span class="hero-gradient-text">Built for Brands<br>That Move.</span></h1>
+                <p>Branding, marketing, advertising, and technology — crafted for FMCG companies ready to define their category, not follow one.</p>
+                <div class="hero-cta-group">
+                    <a href="https://wa.me/919986811107" target="_blank" class="btn-primary">Start a Conversation</a>
+                    <a href="#work" class="btn-outline">View Our Work</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <i data-lucide="chevron-down"></i>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="fmcg-intro">
+            <div class="container">
+                <div class="intro-grid">
+                    <div>
+                        <span class="intro-label">Our Positioning</span>
+                        <h2>Where Prestige<br>Meets the Shelf.</h2>
+                    </div>
+                    <div class="intro-right">
+                        <p>Studio Prime was built to support FMCG packaging, branding, digital trust, and premiumization. We partner with SMB consumer brands navigating the complexity of modern retail — helping them look, communicate, and compete like the best in their category.</p>
+                        <p>Whether you are launching, rebranding, or scaling, our work is designed to elevate perception and drive demand at every touchpoint.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="fmcg-services">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="intro-label">What We Do</span>
+                        <h2>Four Pillars.<br>One Strategy.</h2>
+                    </div>
+                    <p>Every engagement is AI-first — precision, speed, and intelligence embedded across all four disciplines.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-icon-wrap">
+                            <i data-lucide="layers" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div class="ai-label"><span class="ai-label-dot"></span> AI-first</div>
+                        <h3>Branding</h3>
+                        <p class="pillar-tagline">Identity that endures.</p>
+                        <ul class="pillar-subpoints">
+                            <li><span class="li-dot"></span>Brand Strategy &amp; Consulting — defining your positioning, voice, and visual direction with clarity.</li>
+                            <li><span class="li-dot"></span>Brand Communications &amp; Packaging — turning your identity into shelf presence that captivates.</li>
+                            <li><span class="li-dot"></span>Continuous Optimization &amp; Upgrade — evolving your brand as your market does.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-icon-wrap">
+                            <i data-lucide="bar-chart-2" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div class="ai-label"><span class="ai-label-dot"></span> AI-first</div>
+                        <h3>Marketing</h3>
+                        <p class="pillar-tagline">Demand, designed.</p>
+                        <ul class="pillar-subpoints">
+                            <li><span class="li-dot"></span>Performance &amp; Digital Marketing — data-led campaigns built to acquire customers and maximize return.</li>
+                            <li><span class="li-dot"></span>Content Marketing — Virtual &amp; Non-Virtual — storytelling across all platforms.</li>
+                            <li><span class="li-dot"></span>GTM Strategy &amp; Consulting — market entry planning that converts strategy into growth.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-icon-wrap">
+                            <i data-lucide="film" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div class="ai-label"><span class="ai-label-dot"></span> AI-first</div>
+                        <h3>Advertisements</h3>
+                        <p class="pillar-tagline">Campaigns that convert.</p>
+                        <ul class="pillar-subpoints">
+                            <li><span class="li-dot"></span>Ad Strategy &amp; Budgeting — commercial precision so every rupee works harder.</li>
+                            <li><span class="li-dot"></span>Ad Campaign Design — cinematic, high-conversion creative for every platform.</li>
+                            <li><span class="li-dot"></span>Production &amp; Post — end-to-end execution from concept to final delivery.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pillar-card">
+                        <div class="pillar-icon-wrap">
+                            <i data-lucide="cpu" style="width:22px;height:22px;"></i>
+                        </div>
+                        <div class="ai-label"><span class="ai-label-dot"></span> AI-first</div>
+                        <h3>Tech</h3>
+                        <p class="pillar-tagline">Built to scale.</p>
+                        <ul class="pillar-subpoints">
+                            <li><span class="li-dot"></span>AI Automation for Sales &amp; Marketing — intelligent systems that accelerate pipeline.</li>
+                            <li><span class="li-dot"></span>AI Automation for Production Optimization — streamlining workflows through applied AI.</li>
+                            <li><span class="li-dot"></span>Software Implementation &amp; Integration — connecting tools so your business runs as one.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="fmcg-work" id="work">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="intro-label">Selected Work</span>
+                        <h2>Brands We've<br>Shaped.</h2>
+                    </div>
+                    <p>Click any project to open the full brand document.</p>
+                </div>
+
+                <div class="work-grid">
+                    <a class="work-card" href="LAHE.pdf" target="_blank" rel="noopener">
+                        <div class="work-thumb">
+                            <span class="work-thumb-letter">LH</span>
+                            <div class="work-open-label">Open PDF ↗</div>
+                            <div class="work-thumb-pdf">
+                                <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-cat">Brand Identity</div>
+                            <h3>Lahé by Loka</h3>
+                            <p>Full brand profile — logo system, motifs, typography, colour palette, and brand application across touchpoints.</p>
+                        </div>
+                    </a>
+
+                    <a class="work-card" href="Kambl.pdf" target="_blank" rel="noopener">
+                        <div class="work-thumb">
+                            <span class="work-thumb-letter">KB</span>
+                            <div class="work-open-label">Open PDF ↗</div>
+                            <div class="work-thumb-pdf">
+                                <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-cat">Branding &amp; Packaging</div>
+                            <h3>Kambl</h3>
+                            <p>Brand identity and packaging design crafted to elevate shelf presence and drive consumer recall.</p>
+                        </div>
+                    </a>
+
+                    <a class="work-card" href="Axionis_Brandbook.pdf" target="_blank" rel="noopener">
+                        <div class="work-thumb">
+                            <span class="work-thumb-letter">AX</span>
+                            <div class="work-open-label">Open PDF ↗</div>
+                            <div class="work-thumb-pdf">
+                                <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+                            </div>
+                        </div>
+                        <div class="work-info">
+                            <div class="work-cat">Brand Book</div>
+                            <h3>Axionis</h3>
+                            <p>Comprehensive brand book — identity guidelines, visual language, and strategic communications framework.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="fmcg-cta">
+            <div class="container">
+                <h2>Let's Build<br>Your Legacy.</h2>
+                <p>Ready to define your category? Our strategy team is one message away.</p>
+                <a href="https://wa.me/919986811107" target="_blank" class="btn-whatsapp">
+                    <i data-lucide="message-circle" class="whatsapp-icon"></i>
+                    Start A Conversation
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Studio Prime. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+        }
+        window.toggleMobileMenu = toggleMobileMenu;
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { document.getElementById('mobileMenu').classList.remove('active'); document.body.style.overflow = ''; }
+        });
+        document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+    </script>
+</body>
+</html>
